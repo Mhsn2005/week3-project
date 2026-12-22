@@ -14,8 +14,10 @@ object ExpenseValidator {
         val ids = members.map { it.id }.toSet()
         return ExpenseErrors(
             amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole amount" else null,
-            payer = if (payerId !in ids) "Select a payer" else null
+            payer = if (payerId !in ids) "Select a payer" else null,
+            participants = if (participantIds.isEmpty() || participantIds.any { it !in ids }) "Choose at least one group member" else null
         )
     }
 }
+
 
