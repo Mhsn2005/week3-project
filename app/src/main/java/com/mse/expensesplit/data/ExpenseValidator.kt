@@ -13,7 +13,9 @@ object ExpenseValidator {
     fun validate(title: String, amountText: String, payerId: String?, participantIds: List<String>, members: List<Member>): ExpenseErrors {
         val ids = members.map { it.id }.toSet()
         return ExpenseErrors(
+            amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole amount" else null,
             payer = if (payerId !in ids) "Select a payer" else null
         )
     }
 }
+
