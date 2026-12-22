@@ -49,8 +49,9 @@ Installed and tested on Samsung Galaxy device (Android 15). Persian RTL layout c
 2. **GroupScreen form** — expense entry UI from Figma (using provided components)
 3. **Form wiring** — connect inputs → GroupStore → calculator
 4. **Expense list & settlement display** — show results on GroupScreen
-5. **Demo video** — record creating group → adding expense → seeing settlement
-6. **Report** — Observe/Decide/Act/Review four-part reflection on agent collaboration
+5. **Required demo video** — have the coding agent use ADB to record group creation, member entry, expense validation, and settlement on a device or emulator.
+
+Students push their code and `AGENTS.md` to a public fork of the starter repository. They submit `Week3_{STUDENT_NUMBER}.zip` with their OpenCode Markdown transcript, a text file with the public fork URL, the built debug APK, and the demo video. See the [submission instructions](README.md#تحویل-تمرین) for file names and the transcript export steps.
 
 ## 🎯 Instructor Workflow
 
@@ -73,21 +74,19 @@ cd trip-week3
    - Open SettlementCalculator.kt → understand split rule
    - Run `./gradlew testDebugUnitTest` ✅ all 7 tests pass
 
-2. **10 min**: Write AGENTS.md
+2. **10 min**: Review and complete AGENTS.md
    - Project description, build/test commands, locked files, success criteria
 
-3. **15 min**: Wire up MCP servers
-   - Figma MCP (read design frames, tokens)
-   - Android Emulator MCP (see what's on screen)
+3. **15 min**: Connect Figma MCP
+   - Read design frames and tokens
 
 4. **40 min**: Build the form & wire it
-   - From Figma or refine the provided dialog
+   - Match the assigned Figma frames
    - Connect form → GroupStore → SettlementCalculator
    - Display expense list & settlement result
 
 5. **15 min**: Test & demo
-   - Run on emulator, create group, add expense, verify settlement math
-   - Record video showing full workflow
+   - Have the coding agent run the [end-to-end check](AGENTS.md#verification) on an emulator or Android device and record the required video with ADB.
 
 ### Grading Reference
 
@@ -99,8 +98,6 @@ cd trip-week3
 | Form UI (from Figma) | 6 | Uses provided components & tokens, no hardcoded values |
 | Form wiring (to calculator) | 6 | Expense data → GroupStore, results from SettlementCalculator (no recalc) |
 | Testing & demo | 5 | Video shows complete flow, math correct on emulator, used AGENTS.md correctly |
-
-**Plus:** amtiyāzī (extra credit) for using Android Emulator MCP to record the demo.
 
 ## 🔐 Locked Code
 

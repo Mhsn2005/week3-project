@@ -45,10 +45,10 @@ The create-group dialog is **functionally working** but visually invisible on th
 
 ### During Workshop
 - **Part 1**: Students read `SettlementCalculator.kt` and understand the split rule and balance calculation
-- **Part 2**: Students write `AGENTS.md` per the guide's requirements
-- **Part 3**: Students connect Figma MCP + Android Emulator MCP
+- **Part 2**: Students review and complete their `AGENTS.md`
+- **Part 3**: Students connect Figma MCP
 - **Part 4**: Students build GroupScreen form (from Figma design) + wire to GroupStore + calculator
-- **Part 5**: Students test on their emulator, capture video, submit code + AGENTS.md report
+- **Part 5**: Students have their agent run the [end-to-end check](AGENTS.md#verification) and capture the required demo video with ADB.
 
 ### Design Mapping
 The `docs/DesignMapping.md` file lists every component and token name so students' Figma file can use identical names. If you're creating the Figma file:
@@ -114,11 +114,11 @@ docs/
 ## Next Steps for Students
 
 1. ✅ Project builds and tests pass
-2. ⬜ Write AGENTS.md (3/20 points)
-3. ⬜ Build GroupScreen form UI (from Figma or refine existing dialog)
+2. ⬜ Review and complete your `AGENTS.md`
+3. ⬜ Build the GroupScreen form UI from Figma
 4. ⬜ Wire form → GroupStore → SettlementCalculator
 5. ⬜ Show expense list and settlement result on GroupScreen
-6. ⬜ Record video demo (create group → add expense → see settlement)
-7. ⬜ Submit code + AGENTS.md report
+6. ⬜ Have your coding agent record the required demo on an emulator or Android device using ADB.
+7. ⬜ Push your code and `AGENTS.md` to your public GitHub fork. Submit `Week3_{STUDENT_NUMBER}.zip` with `transcript.md`, `repo.txt`, `app-debug.apk`, and `demo.mp4` as described in the [submission instructions](README.md#تحویل-تمرین).
 
 Good luck! 🎓
