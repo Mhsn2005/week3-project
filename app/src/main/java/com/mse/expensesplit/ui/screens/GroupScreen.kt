@@ -59,7 +59,7 @@ private fun ExpenseForm(group: Group) {
     var payer by rememberSaveable { mutableStateOf<String?>(null) }
     var participants by remember { mutableStateOf(setOf<String>()) }
     var attempted by rememberSaveable { mutableStateOf(false) }
-    val errors = ExpenseValidator.validate(title, amount, payer, participants.toList(), group.members)
+    val errors = ExpenseValidator.validate(title, amount, payer, participants.toList(), group.members, group.expenses.sumOf { it.amount })
     val labels = group.members.mapIndexed { index, member ->
         if (group.members.count { it.name == member.name } > 1) "${member.name} (${index + 1})" else member.name
     }

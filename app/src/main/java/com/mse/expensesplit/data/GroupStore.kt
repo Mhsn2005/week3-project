@@ -38,7 +38,14 @@ object GroupStore {
     }
 
     fun addExpense(groupId: String, expense: Expense) {
-        updateGroup(groupId) { it.copy(expenses = it.expenses + expense) }
+        updateGroup(groupId) { group ->
+            val errors = ExpenseValidator.validate(
+                expense.title, expense.amount.toString(), expense.paidById,
+                expense.participantIds, group.members, group.expenses.sumOf { it.amount }
+            )
+            require(errors.valid) { "Invalid expense for this group" }
+            group.copy(expenses = group.expenses + expense)
+        }
     }
 
     fun removeExpense(groupId: String, expenseId: String) {

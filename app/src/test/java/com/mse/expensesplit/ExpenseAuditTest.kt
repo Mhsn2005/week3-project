@@ -66,4 +66,18 @@ class ExpenseAuditTest {
             SettlementCalculator.calculateTransfers(members, listOf(indivisible)))
         assertTrue(SettlementCalculator.calculateTransfers(members, listOf(expense("Own", 1, sara, listOf(sara.id)))).isEmpty())
     }
+
+    @Test fun exactAggregateLimitIsAccepted() {
+        val group = GroupStore.createGroup("Exact limit audit")
+        val payer = GroupStore.addMember(group.id, "Sara")
+        val first = Expense(title = "First", amount = Long.MAX_VALUE - 1, paidById = payer.id, participantIds = listOf(payer.id))
+        val last = Expense(title = "Last", amount = 1, paidById = payer.id, participantIds = listOf(payer.id))
+        assertTrue(ExpenseValidator.validate(last.title, "1", payer.id, last.participantIds, listOf(payer), first.amount).valid)
+        GroupStore.addExpense(group.id, first)
+        GroupStore.addExpense(group.id, last)
+        val saved = GroupStore.groupById(group.id)!!
+        assertEquals(Long.MAX_VALUE, saved.expenses.sumOf { it.amount })
+        assertTrue(SettlementCalculator.calculateTransfers(saved.members, saved.expenses).isEmpty())
+        assertNotNull(ExpenseValidator.validate("Extra", "1", payer.id, listOf(payer.id), listOf(payer), Long.MAX_VALUE).amount)
+    }
 }
