@@ -16,4 +16,8 @@ class ExpenseValidatorTest {
     @Test fun rejectNoParticipants() {
         assertNotNull(ExpenseValidator.validate("Taxi", "90000", sara.id, emptyList(), members).participants)
     }
+
+    @Test fun rejectBlankTitle() {
+        assertNotNull(ExpenseValidator.validate(" ", "90000", sara.id, listOf(ali.id), members).title)
+    }
 }
