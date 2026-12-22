@@ -3,9 +3,9 @@ package com.mse.expensesplit
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.mse.expensesplit.ui.screens.GroupScreen
 import com.mse.expensesplit.ui.screens.HomeScreen
 import com.mse.expensesplit.ui.theme.ExpenseSplitTheme
@@ -15,17 +15,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ExpenseSplitTheme {
-                val navController = rememberNavController()
-                NavHost(navController = navController, startDestination = "home") {
-                    composable("home") {
-                        HomeScreen(onGroupClick = { groupId ->
-                            navController.navigate("group/$groupId")
-                        })
-                    }
-                    composable("group/{groupId}") { backStackEntry ->
-                        GroupScreen(groupId = backStackEntry.arguments?.getString("groupId") ?: "")
-                    }
-                }
+                var groupId by rememberSaveable { mutableStateOf<String?>(null) }
+                BackHandler(groupId != null) { groupId = null }
+                val id = groupId
+                if (id == null) HomeScreen { groupId = it } else GroupScreen(id)
             }
         }
     }
